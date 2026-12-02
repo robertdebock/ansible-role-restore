@@ -26,6 +26,7 @@
   ansible.builtin.command:  # noqa command-instead-of-module
     argv:
       - unzip
+      - -o
       - "{{ restore_remote_directory }}/{{ latest_file.path | basename }}"
       - -d
       - "{{ object.destination }}"
