@@ -23,8 +23,13 @@
     - latest_file is defined
 
 - name: object | Unarchive directory object
-  ansible.builtin.command:
-    cmd: unzip "{{ restore_remote_directory }}/{{ latest_file.path | basename }}"  # noqa command-instead-of-module
+  ansible.builtin.command:  # noqa command-instead-of-module
+    argv:
+      - unzip
+      - -o
+      - "{{ restore_remote_directory }}/{{ latest_file.path | basename }}"
+      - -d
+      - "{{ object.destination }}"
   when:
     - latest_file is defined
     - object.type == "directory"
