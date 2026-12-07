@@ -25,6 +25,9 @@ This example is taken from [`molecule/default/converge.yml`](https://github.com/
         - name: home
           type: directory
           destination: /home
+        - name: data
+          type: directory
+          destination: /srv/restored
         - name: test_db
           type: mysql
           destination: test_db
