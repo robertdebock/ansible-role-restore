@@ -3,3 +3,19 @@
   hosts: all
   become: true
   gather_facts: true
+
+  tasks:
+    - name: Read the restored file
+      ansible.builtin.slurp:
+        src: /srv/restored/data/hello.txt
+      register: restore_verify_file
+      when:
+        - inventory_hostname == "restore-ubuntu-latest"
+
+    - name: Test if the directory is restored at the destination
+      ansible.builtin.assert:
+        that:
+          - restore_verify_file.content | b64decode == "hello\n"
+        quiet: true
+      when:
+        - inventory_hostname == "restore-ubuntu-latest"

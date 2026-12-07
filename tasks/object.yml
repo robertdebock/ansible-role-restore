@@ -22,19 +22,23 @@
   when:
     - latest_file is defined
 
-- name: object | Unarchive directory object
-  ansible.builtin.command:  # noqa command-instead-of-module
-    argv:
-      - unzip
-      - -o
-      - "{{ restore_remote_directory }}/{{ latest_file.path | basename }}"
-      - -d
-      - "{{ object.destination }}"
+- name: object | Create the destination of a directory object
+  ansible.builtin.file:
+    path: "{{ object.destination }}"
+    state: directory
+    mode: "0755"
   when:
     - latest_file is defined
     - object.type == "directory"
-  changed_when:
-    - true
+
+- name: object | Unarchive directory object
+  ansible.builtin.unarchive:
+    src: "{{ restore_remote_directory }}/{{ latest_file.path | basename }}"
+    dest: "{{ object.destination }}"
+    remote_src: true
+  when:
+    - latest_file is defined
+    - object.type == "directory"
 
 - name: object | Find extension
   ansible.builtin.set_fact:
